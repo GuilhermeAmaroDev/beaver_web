@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (tokens, senhas, chaves)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDE / Editor (opcional: remova se quiser versionar)
+.idea/
+*.swp
+*.swo
+*~
+
+# Build / saída (se usar ferramenta de build no futuro)
+dist/
+build/
+.cache/
+
+# Cursor (opcional: remova se quiser versionar regras do projeto)
+# .cursor/

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beaver Web Studio — Construindo sua presença na web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="identidade/design-tokens.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+    .header {
+      background: var(--color-bg-dark);
+      color: var(--color-text-inverse);
+      padding: var(--space-lg) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand img {
+      height: 44px;
+      width: 44px;
+      border-radius: 14px;
+      display: block;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(250, 250, 249, 0.12);
+      background: rgba(250, 250, 249, 0.06);
+      object-fit: cover;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .logo .studio { color: var(--color-secondary); font-weight: 800; }
+    nav a {
+      color: var(--color-white);
+      text-decoration: none;
+      margin-left: var(--space-xl);
+      font-weight: 600;
+      transition: color var(--transition-fast);
+    }
+    nav a:hover { color: var(--color-accent); }
+    .hero {
+      background:
+        radial-gradient(900px 420px at 15% 20%, rgba(249, 115, 22, 0.35) 0%, rgba(249, 115, 22, 0) 55%),
+        radial-gradient(800px 420px at 85% 30%, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0) 60%),
+        linear-gradient(180deg, rgba(17, 24, 39, 1) 0%, rgba(17, 24, 39, 0.98) 60%, rgba(17, 24, 39, 1) 100%);
+      color: var(--color-text-inverse);
+      padding: calc(var(--space-3xl) + var(--space-xl)) 0 var(--space-3xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: \"\";
+      position: absolute;
+      inset: -2px;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.07), rgba(255,255,255,0)) ,
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, rgba(0,0,0,0) 1px 12px);
+      opacity: 0.25;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+    .hero .tagline {
+      font-size: var(--text-small);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: var(--space-md);
+      font-weight: 600;
+    }
+    .hero-left { text-align: left; }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4.5vw, var(--text-hero));
+      font-weight: 800;
+      max-width: 720px;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.25;
+    }
+    .hero h1 span { color: var(--color-secondary); }
+    .hero p {
+      font-size: var(--text-body);
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 0 var(--space-xl);
+    }
+    .hero .btn-primary {
+      display: inline-block;
+      text-decoration: none;
+    }
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--color-white);
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      font-family: var(--font-body);
+      font-weight: 800;
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+    .btn-secondary:hover { transform: translateY(-1px); background: rgba(255,255,255,0.1); }
+    .hero-right {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-md);
+    }
+    .hero-mascote {
+      width: 220px;
+      height: 220px;
+      border-radius: 42px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .hero-mascote img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badges {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-full);
+    }
+    .section {
+      padding: var(--space-3xl) 0;
+    }
+    .section h2 {
+      font-family: var(--font-heading);
+      font-size: var(--text-h2);
+      color: var(--color-primary);
+      margin-bottom: var(--space-lg);
+    }
+    .section p {
+      margin-bottom: var(--space-md);
+      color: var(--color-neutral-dark);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .card {
+      background: var(--color-white);
+      padding: var(--space-xl);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-secondary);
+      transform: translateY(-3px);
+    }
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: var(--text-h3);
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+    .card p { font-size: var(--text-small); margin-bottom: 0; }
+
+    /* Portfólio */
+    .portfolio { padding: var(--space-3xl) 0; }
+    .portfolio h2 { font-family: var(--font-heading); font-size: var(--text-h2); color: var(--color-primary); margin-bottom: var(--space-lg); }
+    .portfolio > p { margin-bottom: var(--space-xl); color: var(--color-neutral-dark); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl); }
+    .portfolio-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+      transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .portfolio-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+      border-color: var(--color-secondary);
+    }
+    .portfolio-card .thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .portfolio-card .thumb.restaurante { background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); }
+    .portfolio-card .thumb.academia { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); }
+    .portfolio-card .thumb.clinica { background: linear-gradient(135deg, #2D3E40 0%, #5C7A7A 100%); }
+    .portfolio-card .thumb.advocacia { background: linear-gradient(135deg, #1e3a5f 0%, #334155 100%); }
+    .portfolio-card .content { padding: var(--space-lg); }
+    .portfolio-card .segment { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-secondary); font-weight: 700; margin-bottom: var(--space-xs); }
+    .portfolio-card h3 { font-family: var(--font-heading); font-size: var(--text-h3); color: var(--color-primary); margin-bottom: var(--space-sm); }
+    .portfolio-card p { font-size: var(--text-small); color: var(--color-neutral-dark); margin: 0; }
+    .portfolio-card .link { font-size: var(--text-small); font-weight: 700; color: var(--color-secondary); margin-top: var(--space-sm); display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .portfolio-card:hover .link { color: var(--color-flower); }
+
+    /* Feedbacks */
+    .feedbacks { padding: var(--space-3xl) 0; }
+    .feedbacks h2 { font-family: var(--font-heading); font-size: var(--text-h2); color: var(--color-primary); margin-bottom: var(--space-sm); }
+    .feedbacks > p { margin-bottom: var(--space-xl); color: var(--color-neutral-dark); }
+    .feedbacks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); }
+    .feedback-card {
+      background: var(--color-white);
+      padding: var(--space-xl);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    }
+    .feedback-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .feedback-card .stars { color: var(--color-secondary); font-size: 1.1rem; letter-spacing: 0.1em; margin-bottom: var(--space-md); }
+    .feedback-card .quote { font-size: var(--text-small); color: var(--color-neutral-dark); line-height: 1.6; margin-bottom: var(--space-lg); font-style: italic; }
+    .feedback-card .author { font-weight: 700; font-size: var(--text-small); color: var(--color-primary); }
+    .feedback-card .role { font-size: 0.8rem; color: var(--color-neutral-dark); margin-top: 0.15rem; }
+
+    .about {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-3xl) 0;
+    }
+    .about .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+    .about h2 { color: var(--color-white); }
+    .about p { color: rgba(250, 250, 249, 0.9); }
+    .footer {
+      background: var(--color-neutral-dark);
+      color: var(--color-text-inverse);
+      padding: var(--space-xl) 0;
+      text-align: center;
+      font-size: var(--text-small);
+      opacity: 0.9;
+    }
+    .footer a { color: var(--color-accent); text-decoration: none; }
+    @media (max-width: 920px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-left { text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-mascote { width: 200px; height: 200px; }
+      nav a { margin-left: var(--space-md); }
+      .header { padding: var(--space-md) 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+        <div class="brand">
+          <img src="assets/mascote.png" alt="Mascote Beaver Web Studio">
+          <div class="logo">Beaver <span class="studio">Web Studio</span></div>
+        </div>
+        <nav>
+          <a href="#servicos">Serviços</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#feedbacks">Feedbacks</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <p class="tagline">Construindo sua presença na web.</p>
+        <h1>Seu site <span>construído</span> para durar — com estrutura, clareza e resultado.</h1>
+        <p>Projetamos e desenvolvemos presença digital com cuidado: do planejamento à entrega. Do pequeno negócio ao projeto que exige solidez.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn-primary">Fale conosco</a>
+          <a href="#portfolio" class="btn-secondary">Ver projetos</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-mascote" aria-hidden="true">
+          <img src="assets/mascote.png" alt="">
+        </div>
+        <div class="hero-badges" aria-hidden="true">
+          <span class="badge">UX</span>
+          <span class="badge">Performance</span>
+          <span class="badge">SEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="container">
+    <h2>O que fazemos</h2>
+    <p>Soluções que se adaptam ao seu contexto — sem excesso, com foco no que importa.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Sites institucionais</h3>
+        <p>Presença sólida e clara. Sua empresa apresentada com credibilidade e objetividade.</p>
+      </div>
+      <div class="card">
+        <h3>Landing pages</h3>
+        <p>Páginas de conversão que resistem à distração e levam o visitante à ação.</p>
+      </div>
+      <div class="card">
+        <h3>Identidade e interface</h3>
+        <p>Visual alinhado à sua marca e ao seu público, com foco em resultado.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+    <h2>Portfólio</h2>
+    <p>Projetos conceituais e demonstrativos: exemplos de como seriam sites modernos para diferentes segmentos. Os nomes e marcas são fictícios.</p>
+    <div class="portfolio-grid">
+      <a href="portfolio/restaurante-italiano.html" class="portfolio-card">
+        <div class="thumb restaurante">Trattoria</div>
+        <div class="content">
+          <span class="segment">Restaurante</span>
+          <h3>Projeto Conceitual — Restaurante Trattoria</h3>
+          <p>Exemplo de site para restaurante: cardápio online, reservas e presença digital.</p>
+          <span class="link">Ver projeto →</span>
+        </div>
+      </a>
+      <a href="portfolio/academia.html" class="portfolio-card">
+        <div class="thumb academia">Vigor</div>
+        <div class="content">
+          <span class="segment">Fitness</span>
+          <h3>Projeto Conceitual — Academia Vigor</h3>
+          <p>Exemplo de site para academia: planos, horários e agendamento de visita.</p>
+          <span class="link">Ver projeto →</span>
+        </div>
+      </a>
+      <a href="portfolio/clinica-odontologica.html" class="portfolio-card">
+        <div class="thumb clinica">Bela Vista</div>
+        <div class="content">
+          <span class="segment">Saúde</span>
+          <h3>Projeto Conceitual — Clínica Bela Vista</h3>
+          <p>Exemplo de site para clínica odontológica: credibilidade e agendamento.</p>
+          <span class="link">Ver projeto →</span>
+        </div>
+      </a>
+      <a href="portfolio/escritorio-advocacia.html" class="portfolio-card">
+        <div class="thumb advocacia">Silva & Costa</div>
+        <div class="content">
+          <span class="segment">Advocacia</span>
+          <h3>Projeto Conceitual — Silva & Costa Advocacia</h3>
+          <p>Exemplo de site para escritório de advocacia: áreas de atuação e contato.</p>
+          <span class="link">Ver projeto →</span>
+        </div>
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <section class="feedbacks" id="feedbacks">
+    <div class="container">
+    <h2>Feedbacks</h2>
+    <p>O que quem já trabalhou conosco comenta sobre o processo e o resultado.</p>
+    <div class="feedbacks-grid">
+      <div class="feedback-card">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p class="quote">"Profissionalismo do início ao fim. O site ficou exatamente como eu imaginava e o atendimento foi muito claro."</p>
+        <p class="author">Marina S.</p>
+        <p class="role">Proprietária, restaurante</p>
+      </div>
+      <div class="feedback-card">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p class="quote">"Resposta rápida, entrega no prazo e um resultado que passou a ser nosso cartão de visitas na internet. Recomendo."</p>
+        <p class="author">Ricardo T.</p>
+        <p class="role">Sócio, academia</p>
+      </div>
+      <div class="feedback-card">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p class="quote">"Site moderno e fácil de usar. Nossos pacientes elogiam e conseguimos mais agendamentos pelo próprio site."</p>
+        <p class="author">Dra. Fernanda L.</p>
+        <p class="role">Clínica odontológica</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <h2>Por que Beaver?</h2>
+      <p>O castor constrói com persistência: levanta estruturas sólidas e transforma o ambiente ao redor. Não faz por aparência — faz para funcionar e durar. No Beaver Web Studio, é assim que trabalhamos: construindo sua presença na web com base sólida, do projeto à entrega.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <div class="container">
+    <h2>Contato</h2>
+    <p>Pronto para fazer sua marca crescer na web? Conte sua ideia e vamos juntos.</p>
+    <p style="margin-top: var(--space-lg);">
+      <a href="mailto:contato@beaverwebstudio.com.br" style="color: var(--color-secondary); font-weight: 700;">contato@beaverwebstudio.com.br</a>
+    </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Beaver Web Studio. Construindo sua presença na web. <a href="#">Voltar ao topo</a></p>
+    </div>
+  </footer>
+</body>
+</html>

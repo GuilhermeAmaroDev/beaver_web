@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bela Vista — Clínica Odontológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; color: #1e3a5f; background: #f8fafc; line-height: 1.6; }
+    .demo-header {
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(30,58,95,0.08);
+      padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .demo-header .logo { font-size: 1.35rem; font-weight: 700; color: #0ea5e9; }
+    .demo-header nav a { color: #1e3a5f; text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; font-weight: 500; }
+    .demo-hero {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+      color: #1e3a5f;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .demo-hero h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .demo-hero p { color: #475569; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .demo-hero .btn { display: inline-block; background: #0ea5e9; color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .demo-section { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .demo-section h2 { font-size: 1.35rem; color: #1e3a5f; margin-bottom: 1rem; }
+    .servicos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .servico { background: #fff; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .servico h3 { font-size: 1rem; color: #1e3a5f; margin-bottom: 0.25rem; }
+    .servico p { font-size: 0.85rem; color: #64748b; }
+    .demo-agendar { background: #0ea5e9; color: #fff; padding: 2rem 1.5rem; text-align: center; }
+    .demo-agendar .btn { background: #fff; color: #0ea5e9; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .demo-footer { background: #1e3a5f; color: #fff; padding: 1rem 1.5rem; text-align: center; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <span class="logo">Bela Vista</span>
+    <nav>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#agendar">Agendar</a>
+    </nav>
+  </header>
+  <section class="demo-hero">
+    <h1>Cuide do seu sorriso com quem entende</h1>
+    <p>Clínica odontológica com estrutura moderna e equipe especializada para o seu bem-estar.</p>
+    <a href="#agendar" class="btn">Agendar consulta</a>
+  </section>
+  <section class="demo-section" id="tratamentos">
+    <h2>Nossos tratamentos</h2>
+    <div class="servicos">
+      <div class="servico">
+        <h3>Clareamento</h3>
+        <p>Resultados seguros e duradouros.</p>
+      </div>
+      <div class="servico">
+        <h3>Implantes</h3>
+        <p>Recupere a função e a estética.</p>
+      </div>
+      <div class="servico">
+        <h3>Ortodontia</h3>
+        <p>Aparelho fixo e alinhadores.</p>
+      </div>
+      <div class="servico">
+        <h3>Prevenção</h3>
+        <p>Check-up e limpeza periódicos.</p>
+      </div>
+    </div>
+  </section>
+  <section class="demo-agendar" id="agendar">
+    <p style="margin-bottom: 1rem;">Agende sua avaliação. Estamos prontos para cuidar de você.</p>
+    <button type="button" class="btn">Agendar consulta</button>
+  </section>
+  <footer class="demo-footer">
+    Clínica Bela Vista · (11) 3333-4444
+  </footer>
+</body>
+</html>

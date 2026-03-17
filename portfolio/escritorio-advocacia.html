@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Conceitual — Advocacia Silva & Costa | Beaver Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../identidade/design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.6; }
+    .header {
+      background: var(--color-bg-dark);
+      color: var(--color-text-inverse);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);
+    }
+    .logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; color: inherit; }
+    .logo .studio { color: var(--color-secondary); }
+    .back { color: var(--color-white); text-decoration: none; font-weight: 600; transition: color var(--transition-fast); }
+    .back:hover { color: var(--color-accent); }
+    .case-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: var(--color-white);
+      padding: var(--space-3xl) var(--space-xl);
+      text-align: center;
+    }
+    .case-hero .segment { font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: var(--space-sm); }
+    .case-hero h1 { font-family: var(--font-heading); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; margin-bottom: var(--space-md); }
+    .case-hero .conceitual { font-size: var(--text-small); color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto var(--space-md); line-height: 1.5; }
+    .case-hero p:last-of-type { max-width: 560px; margin: 0 auto; opacity: 0.95; font-size: var(--text-body); }
+    .case-body { max-width: 720px; margin: 0 auto; padding: var(--space-3xl) var(--space-xl); }
+    .case-body h2 { font-family: var(--font-heading); font-size: var(--text-h2); color: var(--color-primary); margin: var(--space-xl) 0 var(--space-md); }
+    .case-body h2:first-child { margin-top: 0; }
+    .case-body p { color: var(--color-neutral-dark); margin-bottom: var(--space-md); }
+    .design-preview { padding: var(--space-2xl) var(--space-xl); background: var(--color-neutral-light); max-width: 960px; margin: 0 auto; }
+    .design-preview h2 { font-family: var(--font-heading); font-size: var(--text-h2); color: var(--color-primary); margin-bottom: var(--space-sm); }
+    .design-preview > p { color: var(--color-neutral-dark); margin-bottom: var(--space-lg); font-size: var(--text-small); }
+    .preview-frame { width: 100%; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--color-border); background: #fff; }
+    .preview-frame iframe { display: block; width: 100%; height: 480px; border: none; }
+    .footer { background: var(--color-neutral-dark); color: var(--color-text-inverse); padding: var(--space-xl); text-align: center; font-size: var(--text-small); }
+    .footer a { color: var(--color-accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="../index.html#portfolio" class="logo">Beaver <span class="studio">Web Studio</span></a>
+    <a href="../index.html#portfolio" class="back">← Voltar ao portfólio</a>
+  </header>
+
+  <section class="case-hero">
+    <p class="segment">Advocacia</p>
+    <h1>Projeto Conceitual — Advocacia Silva & Costa</h1>
+    <p class="conceitual">Este é um projeto demonstrativo criado para mostrar como seria um site moderno para escritórios de advocacia, com foco em credibilidade, áreas de atuação e contato.</p>
+    <p>Exemplo de site institucional com identidade séria e profissional.</p>
+  </section>
+
+  <div class="case-body">
+    <h2>O contexto</h2>
+    <p>Um escritório de advocacia precisa de presença online que transmita seriedade e organização: apresentação das áreas de atuação, da equipe e um canal claro para o primeiro contato, sem parecer informal ou genérico.</p>
+
+    <h2>A solução proposta</h2>
+    <p>Um site com visual sóbrio (tons escuros e neutros), tipografia clássica e seções objetivas: hero com posicionamento, áreas de atuação em destaque, equipe (opcional) e chamada para agendamento ou contato. O layout prioriza leitura fácil e credibilidade.</p>
+
+    <h2>O que o projeto entrega</h2>
+    <p>Um modelo de site institucional que o escritório pode usar como base: identidade visual alinhada ao segmento jurídico, estrutura pronta para conteúdo real e foco em conversão (contato/consulta).</p>
+  </div>
+
+  <section class="design-preview">
+    <h2>Design do projeto</h2>
+    <p>Preview do layout para apresentação. O design fica apenas nesta página do portfólio.</p>
+    <div class="preview-frame">
+      <iframe src="demos/advocacia.html" title="Preview do site Silva & Costa Advocacia"></iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><a href="../index.html">Beaver Web Studio</a> — Construindo sua presença na web.</p>
+  </footer>
+</body>
+</html>

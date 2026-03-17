@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trattoria — Restaurante Italiano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans 3', sans-serif; color: #2c1810; background: #faf6f1; line-height: 1.6; }
+    .demo-header {
+      background: #5c2e1a;
+      color: #faf6f1;
+      padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .demo-header .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; }
+    .demo-header nav a { color: #faf6f1; text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; font-weight: 500; }
+    .demo-hero {
+      background: linear-gradient(135deg, #5c2e1a 0%, #8b4513 100%);
+      color: #faf6f1;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .demo-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .demo-hero p { opacity: 0.95; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .demo-hero .btn { display: inline-block; background: #c4a35a; color: #2c1810; padding: 0.6rem 1.25rem; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .demo-section { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .demo-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #5c2e1a; margin-bottom: 1rem; border-bottom: 2px solid #c4a35a; padding-bottom: 0.25rem; display: inline-block; }
+    .demo-section .cardapio-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e8dfd5; }
+    .demo-section .cardapio-item span:last-child { color: #5c2e1a; font-weight: 600; }
+    .demo-reserva { background: #e8dfd5; padding: 2rem 1.5rem; text-align: center; }
+    .demo-reserva .btn { background: #5c2e1a; color: #faf6f1; padding: 0.6rem 1.5rem; border: none; border-radius: 4px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .demo-footer { background: #2c1810; color: #faf6f1; padding: 1rem 1.5rem; text-align: center; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <span class="logo">Trattoria</span>
+    <nav>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#reserva">Reservas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+  <section class="demo-hero">
+    <h1>Cucina italiana com alma</h1>
+    <p>Massas frescas, ingredientes selecionados e um ambiente acolhedor no coração da cidade.</p>
+    <a href="#reserva" class="btn">Fazer reserva</a>
+  </section>
+  <section class="demo-section" id="cardapio">
+    <h2>Cardápio</h2>
+    <div class="cardapio-item"><span>Bruschetta clássica</span><span>R$ 28</span></div>
+    <div class="cardapio-item"><span>Spaghetti alla carbonara</span><span>R$ 52</span></div>
+    <div class="cardapio-item"><span>Risotto ai funghi</span><span>R$ 58</span></div>
+    <div class="cardapio-item"><span>Tiramisù</span><span>R$ 32</span></div>
+  </section>
+  <section class="demo-reserva" id="reserva">
+    <p style="margin-bottom: 1rem; color: #2c1810;">Reserve sua mesa e venha viver uma experiência italiana.</p>
+    <button type="button" class="btn">Agendar reserva</button>
+  </section>
+  <footer class="demo-footer">
+    Trattoria — Restaurante Italiano · (11) 99999-9999
+  </footer>
+</body>
+</html>
